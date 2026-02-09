@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucio Albani | Front-End Developer</title>
+    
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/GhGqdFdF/Diseno-sin-titulo-(8).png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.48/build/spline-viewer.js"></script>
+
+    <style>
+        /* --- 1. CONFIGURACIÓN Y VARIABLES --- */
+        :root {
+            --deep-black: #000000;
+            --electric-blue: #007bff;
+            --graphite-gray: #0f0f0f;
+            --pure-white: #ffffff;
+            --silver-mist: #888888;
+            --border-dark: #222222;
+            --font-main: 'Inter', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--deep-black); color: var(--pure-white); font-family: var(--font-main); line-height: 1.6; overflow-x: hidden; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--electric-blue);
+            color: var(--pure-white);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            border-color: var(--electric-blue);
+            color: var(--electric-blue);
+            box-shadow: 0 0 20px rgba(0, 123, 255, 0.3);
+        }
+
+        h2.section-title { font-size: 3rem; font-weight: 800; margin-bottom: 3rem; text-transform: uppercase; letter-spacing: -1px; }
+
+        /* --- 3. HERO --- */
+        .hero { height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; }
+        .hero-content { z-index: 10; max-width: 650px; }
+        .hero h1 { font-size: clamp(3rem, 8vw, 4.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 1rem; }
+        .hero h1 span { color: var(--electric-blue); }
+        spline-viewer { position: absolute; top: 0; right: -5%; width: 75% !important; height: 100% !important; z-index: 1; }
+
+        /* --- 4. SOBRE MÍ (2x2) --- */
+        .about-section { padding: 120px 0; background-color: var(--deep-black); }
+
+        .about-layout {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .profile-pic {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border-dark);
+            flex-shrink: 0;
+        }
+
+        .grid-container {
+            display: grid;
+            /* FORZAMOS 2 COLUMNAS ARRIBA Y 2 ABAJO */
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 1.5rem;
+            width: 100%;
+        }
+
+        .card {
+            background-color: var(--graphite-gray);
+            border: 1px solid var(--border-dark);
+            padding: 2rem;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .card:hover { border-color: var(--electric-blue); transform: translateY(-5px); }
+        .card h3 { color: var(--electric-blue); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 1rem; }
+
+        /* --- 5. PROYECTOS --- */
+        .projects-section { padding: 100px 0; border-top: 1px solid var(--border-dark); }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 2.5rem; }
+        .project-card { background-color: var(--graphite-gray); border: 1px solid var(--border-dark); border-radius: 12px; overflow: hidden; transition: var(--transition); }
+        .project-preview { width: 100%; height: 220px; position: relative; overflow: hidden; background: #000; }
+        .project-iframe { width: 1280px; height: 800px; border: none; transform: scale(0.27); transform-origin: 0 0; pointer-events: none; }
+        .iframe-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 3; background: transparent; }
+        .project-info { padding: 1.5rem; }
+        .project-info h3 { margin-bottom: 1rem; font-size: 1.2rem; }
+        .browser-header { height: 30px; background: #1a1a1a; display: flex; align-items: center; padding: 0 12px; gap: 6px; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: #333; }
+
+        /* --- 6. CTA --- */
+        .cta-section { padding: 100px 0; text-align: center; background: radial-gradient(circle at center, #111 0%, #000 100%); border-top: 1px solid var(--border-dark); }
+
+        /* --- PARTICLES --- */
+        #particles-js { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; background-color: #000000; }
+        .hero, .about-section, .projects-section, .cta-section { position: relative; z-index: 1; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .about-layout { flex-direction: column; text-align: center; }
+            .grid-container { grid-template-columns: 1fr; } /* En celu 1 sola columna */
+        }
+        @media (max-width: 768px) {
+            .hero { text-align: center; justify-content: center; }
+            spline-viewer { width: 100% !important; right: 0; opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <header class="hero container">
+        <div class="hero-content">
+            <h1>Lucio Albani<br><span>Front-End Dev</span></h1>
+            <p style="color: var(--silver-mist); font-size: 1.2rem; margin-bottom: 2rem; max-width: 500px;">
+                Especialista en optimización de rendimiento y experiencias de usuario de alto impacto.
+            </p>
+            <a href="#proyectos" class="btn">Ver Proyectos</a>
+        </div>
+        <spline-viewer url="https://prod.spline.design/jUOo1RqXxMsbIwWS/scene.splinecode"></spline-viewer>
+    </header>
+
+    <section class="about-section" id="sobre-mi">
+        <div class="container">
+            <h2 class="section-title">Sobre Mí</h2>
+            <div class="about-layout">
+                <img src="https://i.postimg.cc/CKqr9GBp/Gemini-Generated-Image-ccckk8ccckk8ccck.png" alt="Lucio Albani" class="profile-pic">
+                
+                <div class="grid-container">
+                    <article class="card">
+                        <h3>QUIÉN SOY</h3>
+                        <p>Desarrollador Front-End y Social Media Manager en YPF Aimogasta. Fusión entre estrategia visual y código eficiente.</p>
+                    </article>
+                    <article class="card">
+                        <h3>MI SERVICIO</h3>
+                        <p>Enfoque personalizado. Trabajo en estrecha colaboración para asegurar que el producto final supere las expectativas.</p>
+                    </article>
+                    <article class="card">
+                        <h3>QUÉ HAGO</h3>
+                        <p>Diseño y optimizo sitios web mediante código limpio (HTML, CSS, JS) enfocado en la conversión y velocidad.</p>
+                    </article>
+                    <article class="card">
+                        <h3>PAGOS</h3>
+                        <p>Acepto USDT y Pesos Argentinos. Consultar por presupuestos específicos.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects-section" id="proyectos">
+        <div class="container">
+            <h2 class="section-title">Proyectos</h2>
+            <div class="projects-grid"><div class="project-card">
+                    <div class="browser-header"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                    <div class="project-preview">
+                        <div class="iframe-overlay"></div>
+                        <iframe src="https://lucio365.github.io/p1/" class="project-iframe" loading="lazy"></iframe>
+                    </div>
+                    <div class="project-info">
+                        <h3>Santino Castro</h3>
+                        <a href="https://lucio365.github.io/p1/" target="_blank" class="btn">Abrir Sitio</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="browser-header"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                    <div class="project-preview">
+                        <div class="iframe-overlay"></div>
+                        <iframe src="https://lucio365.github.io/Ginyboi-Portfolio/" class="project-iframe" loading="lazy"></iframe>
+                    </div>
+                    <div class="project-info">
+                        <h3>GiniBoi</h3>
+                        <a href="https://lucio365.github.io/Ginyboi-Portfolio/" target="_blank" class="btn">Abrir Sitio</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="browser-header"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                    <div class="project-preview">
+                        <div class="iframe-overlay"></div>
+                        <iframe src="https://lucio365.github.io/proyecto-Rolex/" class="project-iframe" loading="lazy"></iframe>
+                    </div>
+                    <div class="project-info">
+                        <h3>Rolex Reinterpretación</h3>
+                        <a href="https://lucio365.github.io/proyecto-Rolex/" target="_blank" class="btn">Abrir Sitio</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="browser-header"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                    <div class="project-preview">
+                        <div class="iframe-overlay"></div>
+                        <iframe src="https://lucio365.github.io/VSL-setter/" class="project-iframe" loading="lazy"></iframe>
+                    </div>
+                    <div class="project-info">
+                        <h3>Lautaro Carrion</h3>
+                        <a href="https://lucio365.github.io/VSL-setter/" target="_blank" class="btn">Abrir Sitio</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="browser-header"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                    <div class="project-preview">
+                        <div class="iframe-overlay"></div>
+                        <iframe src="https://lucio365.github.io/fitness/" class="project-iframe" loading="lazy"></iframe>
+                    </div>
+                    <div class="project-info">
+                        <h3>Phoenix Fitness</h3>
+                        <a href="https://lucio365.github.io/fitness/" target="_blank" class="btn">Abrir Sitio</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="browser-header"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                    <div class="project-preview">
+                        <div class="iframe-overlay"></div>
+                        <iframe src="https://lucio365.github.io/automotores/" class="project-iframe" loading="lazy"></iframe>
+                    </div>
+                    <div class="project-info">
+                        <h3>Automotora Arauco</h3>
+                        <a href="https://lucio365.github.io/automotores/" target="_blank" class="btn">Abrir Sitio</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2 style="margin-bottom: 2rem;">¿Listo para elevar tu marca?</h2>
+            <a href="https://wa.me/5493827401576" target="_blank" class="btn">Hablemos ahora</a>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; color: var(--silver-mist); font-size: 0.8rem; border-top: 1px solid var(--border-dark);">
+        <p>&copy; 2026 Lucio Albani. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#007bff" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5, "random": false },
+                "size": { "value": 3, "random": true },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#007bff",
+                    "opacity": 0.2,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 2,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false,
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { "enable": true, "mode": "grab" },
+                    "onclick": { "enable": true, "mode": "push" },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": { "distance": 140, "line_linked": { "opacity": 1 } },
+                    "push": { "particles_nb": 4 }
+                }
+            },
+            "retina_detect": true
+        });
+    </script>
+</body>
+</html>
